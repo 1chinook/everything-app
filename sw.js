@@ -1,5 +1,5 @@
-const CACHE = 'everything-shell-v4';
-const SHELL = ['/', '/index.html', '/styles.css', '/fitness.css', '/discover.css', '/app.js', '/courses.js', '/planner.js', '/sync.js', '/fitness.js', '/discover.js', '/personal.js', '/manifest.webmanifest', '/app-icon.svg', '/app-icon-192.png', '/app-icon-512.png', '/materials.css'];
+const CACHE = 'everything-shell-v5';
+const SHELL = ['/', '/index.html', '/styles.css', '/fitness.css', '/discover.css', '/app.js', '/courses.js', '/planner.js', '/sync.js', '/fitness.js', '/discover.js', '/personal.js', '/manifest.webmanifest', '/app-icon.svg', '/app-icon-192.png', '/app-icon-512.png'];
 const OPTIONAL = ['/vendor/pdf.mjs', '/vendor/pdf.worker.mjs'];
 
 self.addEventListener('install', event => {

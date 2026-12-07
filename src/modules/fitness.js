@@ -11,12 +11,6 @@ function readFitnessData() {
 
 const fitnessData = readFitnessData();
 
-function fitnessStepTarget(baseline, month) {
-  if (!Number.isInteger(baseline) || baseline < 1 || baseline > 40000) return null;
-  const ceiling = Math.max(baseline, 7500);
-  return Math.min(ceiling, baseline + [500, 1000, 1500, 2000, 2500][month - 1]);
-}
-
 // MET estimates describe the exercise category at ordinary effort.
 const activityChoices = [
   ['Göğüs press',3.5,'Göğüs'], ['Eğimli şınav',3,'Göğüs'], ['Dambıl bench press',3.5,'Göğüs'],
@@ -40,13 +34,25 @@ function movementOptions() {
 }
 
 function suggestedMovements(records, day) {
-  return ['Göğüs','Kol','Karın'].map(group=>{
-    const candidates=activityChoices.map(([name,,category],index)=>({name,category,index})).filter(item=>item.category===group);
-    const last=new Map();
-    for(const row of records){
-      if(row.day<=day && (!last.has(row.name) || row.day>last.get(row.name)))last.set(row.name,row.day);
+  const last = new Map();
+  for (const row of records) {
+    if (row.day <= day && (!last.has(row.name) || row.day > last.get(row.name))) {
+      last.set(row.name, row.day);
     }
-    return candidates.sort((a,b)=>(last.get(a.name)||'').localeCompare(last.get(b.name)||''))[0].index;
+  }
+  return ['Göğüs', 'Kol', 'Karın'].map(group => {
+    let bestIndex = -1;
+    let bestDay = '';
+    for (let i = 0; i < activityChoices.length; i++) {
+      const [name, , category] = activityChoices[i];
+      if (category !== group) continue;
+      const d = last.get(name) || '';
+      if (bestIndex === -1 || d.localeCompare(bestDay) < 0) {
+        bestIndex = i;
+        bestDay = d;
+      }
+    }
+    return bestIndex;
   });
 }
 

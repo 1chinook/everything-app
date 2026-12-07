@@ -27,11 +27,6 @@ const assets = new Map([
   ['/fitness.js', ['src/modules/fitness.js', 'text/javascript']],
   ['/discover.js', ['src/modules/discover.js', 'text/javascript']],
   ['/personal.js', ['src/modules/personal.js', 'text/javascript']],
-  ['/scenarios.js', ['src/modules/scenarios.js', 'text/javascript']],
-  ['/daily.js', ['src/modules/daily.js', 'text/javascript']],
-  ['/backups.js', ['src/modules/backups.js', 'text/javascript']],
-  ['/materials.js', ['src/modules/materials.js', 'text/javascript']],
-  ['/materials.css', ['src/styles/materials.css', 'text/css']],
   ['/vendor/pdf.mjs', ['vendor/pdf.mjs', 'text/javascript']],
   ['/vendor/pdf.worker.mjs', ['vendor/pdf.worker.mjs', 'text/javascript']],
 ]);
@@ -137,7 +132,14 @@ function createPlannerServer(directory, code) {
         'Content-Security-Policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.openstreetmap.org; connect-src 'self' https://tr.wikipedia.org https://en.wikipedia.org; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'",
       });
       if (request.method === 'HEAD') response.end();
-      else fs.createReadStream(path.join(__dirname, name)).on('error', () => response.destroy()).pipe(response);
+      else {
+        const stream = fs.createReadStream(path.join(__dirname, name));
+        stream.on('error', () => response.destroy());
+        response.once('close', () => {
+          if (!response.writableEnded) stream.destroy();
+        });
+        stream.pipe(response);
+      }
       return;
     }
 

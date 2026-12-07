@@ -128,7 +128,7 @@ function createSpotifyMusic(directory, { clientId = spotifyClientId(), request =
         const genres = state.genres?.length ? state.genres : [...new Set(artistItems.flatMap(a => a.genres ?? []))].slice(0,8);
         const seeds = [...new Map(artistItems.filter(a=>a.id&&a.name).map(a=>[a.id,a])).values()];
         if (!genres.length && !seeds.length) {
-          store({ ...state, known:[...known], knownArtists:[...knownArtists] });
+          store({ ...state, known:[...known].slice(-1000), knownArtists:[...knownArtists].slice(-500) });
           message = 'Spotify sanatçı veya tür bilgisi sağlamadı. Keşif türlerini aşağıdan seçebilirsin.';
           return;
         }
@@ -158,13 +158,13 @@ function createSpotifyMusic(directory, { clientId = spotifyClientId(), request =
           store({ ...state, day, discoveryVersion, pick: {
             id:pick.id, title: pick.name, artist: pick.artists.map(item => item.name).join(', '), url: pick.external_urls.spotify,
             reason:search.mode==='artist' ? 'Sevdiğin sanatçıdan farklı bir parça' : search.label+' tarzında keşif',
-          }, seen: [...new Set([...(state.seen ?? []),pick.id])], known:[...new Set([...known,...trackKeys(pick)])],
-            knownArtists:[...knownArtists], recommendedKeys:[...new Set([...recommendedKeys,...trackKeys(pick)])], lastDiscoveryMode:search.mode,
+          }, seen: [...new Set([...(state.seen ?? []),pick.id])].slice(-500), known:[...new Set([...known,...trackKeys(pick)])].slice(-1000),
+            knownArtists:[...knownArtists].slice(-500), recommendedKeys:[...new Set([...recommendedKeys,...trackKeys(pick)])].slice(-1000), lastDiscoveryMode:search.mode,
             recommendedArtists:[...(state.recommendedArtists ?? []),...pick.artists.map(a=>a.id)].slice(-40) });
           message = '';
           return;
         }
-        store({ ...state, known:[...known], knownArtists:[...knownArtists] });
+        store({ ...state, known:[...known].slice(-1000), knownArtists:[...knownArtists].slice(-500) });
         message = 'Sık dinlediklerini ve önceki önerileri eleyince uygun parça kalmadı. Keşif türlerini genişletebilirsin.';
       } catch (error) {
         if (error.spotifyCode === 'invalid_grant') {
