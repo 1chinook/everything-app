@@ -7,7 +7,7 @@ Kişisel üretkenlik, planlama, ders takibi, fitness, kitap/proje/günlük yöne
 | **Kategori** | Full-Stack Yerel PWA + API |
 | **Teknoloji** | Node.js 20+ (bağımlılıksız) + Vanilla JS |
 | **Port / URL** | `4173` · `http://127.0.0.1:4173` |
-| **Başlatıcı** | `BASLAT.bat` (`start.ps1`) |
+| **Başlatıcı** | `start.ps1` / `..\UYGULAMALAR\01-Web-ve-Uretkenlik\Everything App.exe` |
 | **Doğrulama** | `node --check server.js && node --test tests/*.test.js` |
 
 ## Özellikler
@@ -37,7 +37,7 @@ everything-app/
 ├── launch-app.js                  # Uygulama başlatıcı yardımcısı
 ├── sw.js & manifest.webmanifest   # PWA service worker ve manifest
 ├── install-daily-automation.ps1   # Windows Zamanlanmış Görev kurulumu
-├── BASLAT.bat & start.ps1         # Tek tık otomatik yeniden başlatıcı
+├── start.ps1                      # Tek tık otomatik yeniden başlatıcı
 ├── AGENTS.md                      # Mühendislik kuralları
 └── README.md
 ```
@@ -46,7 +46,7 @@ everything-app/
 
 Node.js (20+ önerilir) kurulu olmalıdır; harici npm bağımlılığı gerektirmez.
 
-- **Windows Tek Tık Başlatıcı (Önerilen):** `BASLAT.bat` dosyasına çift tıklayın (eski süreci temizler, `4173` portunu başlatır ve tarayıcıyı açar).
+- **Windows Tek Tık Başlatıcı (Önerilen):** `..\UYGULAMALAR\01-Web-ve-Uretkenlik\Everything App.exe` veya `.\start.ps1` çalıştırın (eski süreci temizler, `4173` portunu başlatır ve tarayıcıyı açar).
 - **Terminal:**
 
 ```sh
